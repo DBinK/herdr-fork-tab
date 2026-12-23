@@ -1,7 +1,7 @@
 // omp / pi 共用的 JSONL 会话扫描：每个会话是 <base>/*/*.jsonl 下的一个文件，按最新在前。文件里含一行 {"type":"session",...,"cwd":...}，顶部附近可能还有 {"type":"title","title":...}。返回按最新排序的 [{ session, title }]。
 import { listNewest, readHead } from "./io.js";
 
-function parseSession(text) {
+export function parseSession(text) {
   let session = null;
   let title = "";
   for (const line of text.split(/\r?\n/)) {
