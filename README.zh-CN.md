@@ -2,10 +2,11 @@
 
 [English](README.md) | 中文
 
-在 Herdr 里把鼠标移到 omp、pi、OpenCode、Codex 或 Claude Code 的 pane header 上，split、zoom、close 旁会出现 **Fork** 按钮。点击后，Herdr 在同一 space 的新标签页里运行该 agent 会话的 fork。
+在 Herdr 里把鼠标移到 Antigravity（`agy`）、omp、pi、OpenCode、Codex 或 Claude Code 的 pane header 上，split、zoom、close 旁会出现 **Fork** 按钮。点击后，Herdr 在同一 space 的新标签页里运行该 agent 会话的 fork。
 
 | Agent | 新标签页运行 |
 |---|---|
+| Antigravity (`agy`) | `agy --conversation <new-id>`（通过本地 server API fork） |
 | omp | `omp --fork <id>` |
 | pi | `pi --fork <id>` |
 | OpenCode | `opencode --session <new-id>`（通过本地 server API fork） |

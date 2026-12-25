@@ -21,14 +21,15 @@ Herdr 的 pane header mod。它绘制整个 pane header（程序图标、名称�
 
 | Agent | 查找 | 新标签页 |
 |---|---|---|
+| Antigravity (`agy`) | `~/.gemini/antigravity-cli/daemon/*.json` + `presence/*.lock` + 本地 `ForkConversation` RPC | `agy --conversation <new-id>` |
 | omp | `~/.omp/agent/sessions/*/*.jsonl` | `omp --fork <id>` |
 | pi | `~/.pi/agent/sessions/*/*.jsonl` | `pi --fork <id>` |
 | OpenCode | `opencode.db` session + `opencode api session.fork` | `opencode --session <new-id>` |
 | Codex | `~/.codex/state_*.sqlite` threads | `codex fork <id>` |
 | Claude Code | `~/.claude/sessions/<pid>.json` | `claude --resume <id> --fork-session` |
 
-omp 按标题 → cwd → 最新；pi 按 cwd → 最新；OpenCode 要求标题或目录匹配；Codex 按终端标题，其次取最新线程（Windows 上直接取最新线程）。执行前在 toast 里核对 ID。
+Antigravity 优先通过进程持有的 `presence/*.lock` 定位会话（兜底解析 `--resume`/`--conversation` 参数或 `ListConversations` 标题匹配），并通过本地 `ForkConversation` RPC 创建分支（若会话调用过 subagent，则走 side-question 兜底）；omp 按标题 → cwd → 最新；pi 按 cwd → 最新；OpenCode 要求标题或目录匹配；Codex 按终端标题，其次取最新线程（Windows 上直接取最新线程）。执行前在 toast 里核对 ID。
 
 ## 注意
 
-- Fork 按钮出现在 omp、pi、OpenCode、Codex、Claude Code 且带 terminal 的 pane 上。
+- Fork 按钮出现在 Antigravity（`agy`）、omp、pi、OpenCode、Codex、Claude Code 且带 terminal 的 pane 上。

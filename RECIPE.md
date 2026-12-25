@@ -21,14 +21,15 @@ Pane header mod for Herdr. It draws the pane header (program icon, name, folder,
 
 | Agent | Lookup | New tab |
 |---|---|---|
+| Antigravity (`agy`) | `~/.gemini/antigravity-cli/daemon/*.json` + `presence/*.lock` + local `ForkConversation` RPC | `agy --conversation <new-id>` |
 | omp | `~/.omp/agent/sessions/*/*.jsonl` | `omp --fork <id>` |
 | pi | `~/.pi/agent/sessions/*/*.jsonl` | `pi --fork <id>` |
 | OpenCode | `opencode.db` session + `opencode api session.fork` | `opencode --session <new-id>` |
 | Codex | `~/.codex/state_*.sqlite` threads | `codex fork <id>` |
 | Claude Code | `~/.claude/sessions/<pid>.json` | `claude --resume <id> --fork-session` |
 
-omp matches title, then cwd, then newest; pi matches cwd, then newest; OpenCode requires a title or directory match; Codex matches terminal title, then the newest thread (on Windows, the newest thread). Verify the ID in the toast.
+Antigravity resolves the active conversation via the process's `presence/*.lock` (falling back to `--resume`/`--conversation` argv or `ListConversations` title match) and forks via the local `ForkConversation` RPC (with a side-question fallback for sessions that invoked subagents); omp matches title, then cwd, then newest; pi matches cwd, then newest; OpenCode requires a title or directory match; Codex matches terminal title, then the newest thread (on Windows, the newest thread). Verify the ID in the toast.
 
 ## Notes
 
-- The fork button appears on omp, pi, OpenCode, Codex and Claude Code panes that have a terminal.
+- The fork button appears on Antigravity (`agy`), omp, pi, OpenCode, Codex and Claude Code panes that have a terminal.

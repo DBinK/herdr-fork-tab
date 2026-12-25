@@ -27,7 +27,7 @@ export async function lookup(pane) {
   const adapter = pick(app, bin);
   if (!adapter) return { error: `Unsupported agent: ${app || bin || "unknown"}` };
   try {
-    const found = await adapter.find({ fg, title: t.title, on: machineOf(pane.pane) });
+    const found = await adapter.find({ fg, title: t.title, statusTitle: t.status?.title, on: machineOf(pane.pane) });
     return found ?? { error: "Session not found" };
   } catch (e) {
     return { error: `Lookup failed: ${String(e?.message ?? e)}` };
